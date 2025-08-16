@@ -1,0 +1,27 @@
+import React, {useState} from 'react'
+
+const EditTodoForm = ({editTodo, task}) => {
+    const [value, setValue] = useState(task.task)
+
+    const handleSumbit = e => {
+        e.preventDefault();
+
+        editTodo(value, task.id)
+
+        setValue("")
+    }
+
+  return (
+    <div>
+       <form className="TodoForm" onSubmit={handleSumbit} >
+      <input type="text" className='todo-input' 
+      value={value}
+      placeholder='Perditso' 
+      onChange={(e) => setValue(e.target.value)} />
+      <button type="submit" className='todo-btn'>Perditso Punen</button>
+    </form>
+    </div>
+  )
+}
+
+export default EditTodoForm
